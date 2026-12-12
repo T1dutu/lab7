@@ -23,7 +23,7 @@ async def get_user(user_id: int):
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 
         return UserInfo(
-            id=user.id + 1,
+            id=user.id,
             name=user.name,
             age=user.age,
             male=user.male
