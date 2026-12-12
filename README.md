@@ -36,3 +36,6 @@
 | `DB_PASSWORD` | Пароль от БД (должен совпадать с `POSTGRES_PASSWORD`) | <нет>
 | `DB_PORT`     | Порт, который прослушивает БД                         | 5432
 | `DB_NAME`     | Имя БД (должен совпадать с `POSTGRES_DB`)             | <нет>
+## Running backend tests
+
+Run `pdm run python -m pytest tests/ -v` from the backend directory.
