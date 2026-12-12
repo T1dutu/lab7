@@ -18,7 +18,7 @@ async def get_user(user_id: int):
     q = select(User).where(User.id == user_id)
 
     with Database() as db:
-        user = db.execute(q).first()
+        user = db.scalars(q).first()
         if user is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 
@@ -72,7 +72,7 @@ async def update_user(user_id: int, data: UpdateUser):
     q = select(User).where(User.id == user_id)
 
     with Database() as db:
-        user = db.execute(q).first()
+        user = db.scalars(q).first()
         if user is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 

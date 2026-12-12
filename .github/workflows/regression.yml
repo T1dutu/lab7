@@ -1,0 +1,37 @@
+
+name: Regression test
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  regression:
+    name: Regression test
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PDM
+        run: python -m pip install pdm==2.29.8
+
+      - name: Install dependencies
+        run: |
+          pdm use "$(command -v python)"
+          pdm lock --check
+          pdm sync -G test
+
+      - name: Run regression tests
+        run: pdm run python -m pytest tests/test_user.py -v
